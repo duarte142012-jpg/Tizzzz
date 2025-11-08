@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>💋 Contador de Beijinhos 💋</title>
+
+<!-- 🌈 Estilos -->
+<style>
+  body {
+    font-family: "Comic Sans MS", sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffb6c1);
+    text-align: center;
+    color: #ff4081;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  #contador {
+    background-color: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    font-size: 22px;
+    box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3);
+    margin-bottom: 20px;
+  }
+
+  .botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 16px;
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .mais1 { background-color: #ffb6c1; }
+  .bonus { background-color: #ff99cc; }
+  .bia { background-color: #ff66b2; color: white; }
+  .zerar { background-color: #ffd6e7; color: #ff4081; }
+  .sair { background-color: #ff3366; color: white; }
+</style>
+</head>
+
+<body>
+  <h1>💋 Contador de Beijinhos 💋</h1>
+  <div id="contador">Beijinhos: 0</div>
+
+  <div class="botoes">
+    <button class="mais1" onclick="adicionar(1)">+1 Beijinho</button>
+    <button class="bonus" onclick="adicionar(10)">BONUS +10</button>
+    <button class="bia" onclick="adicionar(100)">💖 BIA +100 💖</button>
+    <button class="zerar" onclick="zerar()">🔄 ZERAR</button>
+    <button class="sair" onclick="sair()">SAIR</button>
+  </div>
+
+  <script>
+    // Carregar valor salvo
+    let contador = localStorage.getItem("beijinhos");
+    contador = contador ? parseInt(contador) : 0;
+
+    // Atualiza visual
+    function atualizarLabel() {
+      document.getElementById("contador").innerText = `Beijinhos: ${contador}`;
+      localStorage.setItem("beijinhos", contador); // salva automaticamente
+    }
+
+    // Ações dos botões
+    function adicionar(valor) {
+      contador += valor;
+      atualizarLabel();
+    }
+
+    function zerar() {
+      if (confirm("Tem certeza que quer zerar os beijinhos? 😢")) {
+        contador = 0;
+        atualizarLabel();
+      }
+    }
+
+    function sair() {
+      alert(`Total de beijinhos: ${contador} 💋`);
+    }
+
+    // Atualiza ao carregar
+    atualizarLabel();
+  </script>
+</body>
+</html>
